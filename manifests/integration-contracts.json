@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "contracts": [
+    {
+      "id": "repository-inventory",
+      "status": "initial",
+      "purpose": "Track upstream identity, default branch, role, and integration mode.",
+      "invariants": [
+        "No upstream source is copied by inventory alone.",
+        "Branch names are explicit and may differ from master.",
+        "Upstream licensing remains authoritative."
+      ]
+    },
+    {
+      "id": "configuration-profile",
+      "status": "proposal",
+      "purpose": "Versioned portable snapshot of selected Plasma configuration.",
+      "invariants": [
+        "Default-deny collection with category allowlists.",
+        "Secrets excluded by default.",
+        "Archive paths and checksums validated before extraction.",
+        "Restore preview and explicit confirmation required.",
+        "Rollback snapshot required before live restore."
+      ]
+    },
+    {
+      "id": "form-factor",
+      "status": "proposal",
+      "purpose": "Share suitable components while preserving shell-specific behavior.",
+      "invariants": [
+        "Desktop, Mobile, Bigscreen, and Nano remain distinct targets.",
+        "Compatibility must be declared and tested; no implicit layout equivalence."
+      ]
+    },
+    {
+      "id": "workspace-automation",
+      "status": "proposal",
+      "purpose": "Expose workspace capabilities through assistants and MCP.",
+      "invariants": [
+        "Read-only tools are the default.",
+        "Mutating actions require explicit confirmation.",
+        "Destructive actions require stronger confirmation."
+      ]
+    },
+    {
+      "id": "build-validation",
+      "status": "proposal",
+      "purpose": "Validate manifests now and orchestrate per-project builds later.",
+      "invariants": [
+        "Do not invent dependency edges or revision pins.",
+        "Build each upstream component using its supported toolchain.",
+        "No credentials in untrusted PR workflows."
+      ]
+    }
+  ]
+}
