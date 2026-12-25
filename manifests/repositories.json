@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "generated_for": "Unified KDE Plasma Design Engine",
+  "policy": "Inventory only. No upstream source is vendored or automatically executed.",
+  "repositories": [
+    {
+      "name": "union",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/union",
+      "default_branch": "master",
+      "domain": "design-foundation",
+      "description": "Qt style supporting QtQuick and QtWidgets",
+      "integration": "upstream-component"
+    },
+    {
+      "name": "xutils",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/xutils",
+      "default_branch": "master",
+      "domain": "engineering",
+      "description": "Cross-build utilities; legacy maintenance review required",
+      "integration": "engineering-reference"
+    },
+    {
+      "name": "plasmasvg",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/plasmasvg",
+      "default_branch": "master",
+      "domain": "design-foundation",
+      "description": "SVG components for Plasma",
+      "integration": "upstream-component"
+    },
+    {
+      "name": "plasma-framework",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/plasma-framework",
+      "default_branch": "master",
+      "domain": "design-foundation",
+      "description": "Plasma library/runtime; verify overlap with libplasma",
+      "integration": "upstream-component"
+    },
+    {
+      "name": "plasma-pk-updates",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/plasma-pk-updates",
+      "default_branch": "master",
+      "domain": "system-integration",
+      "description": "PackageKit update applet",
+      "integration": "upstream-component"
+    },
+    {
+      "name": "plasma-wallpaper-updater",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/plasma-wallpaper-updater",
+      "default_branch": "fix-it",
+      "domain": "engineering",
+      "description": "Wallpaper update tooling; nonstandard default branch",
+      "integration": "engineering-tool"
+    },
+    {
+      "name": "plasma-assist",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/plasma-assist",
+      "default_branch": "master",
+      "domain": "assistance",
+      "description": "Diagnostics assistant; preserve confirmation and read-only defaults",
+      "integration": "optional-integration"
+    },
+    {
+      "name": "kdesdk-devenv-dependencies",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/kdesdk-devenv-dependencies",
+      "default_branch": "master",
+      "domain": "engineering",
+      "description": "KDE development environment dependencies",
+      "integration": "build-reference"
+    },
+    {
+      "name": "plasma-mobile",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/plasma-mobile",
+      "default_branch": "master",
+      "domain": "form-factor-shell",
+      "description": "Plasma shell for mobile devices",
+      "integration": "form-factor-shell"
+    },
+    {
+      "name": "plasma-desktop",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/plasma-desktop",
+      "default_branch": "master",
+      "domain": "workspace-application",
+      "description": "Desktop-specific widgets and System Settings modules",
+      "integration": "workspace-application"
+    },
+    {
+      "name": "plasma-bigscreen",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/plasma-bigscreen",
+      "default_branch": "master",
+      "domain": "form-factor-shell",
+      "description": "Plasma shell for TV/big-screen devices",
+      "integration": "form-factor-shell"
+    },
+    {
+      "name": "plasma-nano",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/plasma-nano",
+      "default_branch": "master",
+      "domain": "form-factor-shell",
+      "description": "Minimal Plasma shell",
+      "integration": "form-factor-shell"
+    },
+    {
+      "name": "plasma-sdk",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/plasma-sdk",
+      "default_branch": "master",
+      "domain": "developer-tools",
+      "description": "Plasma developer tools; inspect Look-and-Feel export capabilities",
+      "integration": "developer-tools"
+    },
+    {
+      "name": "plasma-welcome",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/plasma-welcome",
+      "default_branch": "master",
+      "domain": "setup-experience",
+      "description": "Plasma onboarding wizard",
+      "integration": "setup-experience"
+    },
+    {
+      "name": "libplasma",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/libplasma",
+      "default_branch": "master",
+      "domain": "design-foundation",
+      "description": "Plasma library/runtime; verify relationship to plasma-framework",
+      "integration": "upstream-component"
+    },
+    {
+      "name": "plasma-browser-integration",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/plasma-browser-integration",
+      "default_branch": "master",
+      "domain": "system-integration",
+      "description": "Browser integration",
+      "integration": "upstream-component"
+    },
+    {
+      "name": "plasma-setup",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/plasma-setup",
+      "default_branch": "master",
+      "domain": "setup-experience",
+      "description": "First-run setup tool",
+      "integration": "setup-experience"
+    },
+    {
+      "name": "workspace-recovery-assistant",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/workspace-recovery-assistant",
+      "default_branch": "master",
+      "domain": "assistance",
+      "description": "Workspace diagnosis and recovery assistant",
+      "integration": "optional-integration"
+    },
+    {
+      "name": "plasma-workspace",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/plasma-workspace",
+      "default_branch": "master",
+      "domain": "workspace-core",
+      "description": "Shared components needed by Plasma-based environments",
+      "integration": "upstream-component"
+    },
+    {
+      "name": "plasma-tests",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/plasma-tests",
+      "default_branch": "master",
+      "domain": "testing",
+      "description": "Plasma Workspace tests; audit age and compatibility",
+      "integration": "test-reference"
+    },
+    {
+      "name": "plasma-workspace-wallpapers",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/plasma-workspace-wallpapers",
+      "default_branch": "master",
+      "domain": "design-assets",
+      "description": "Plasma workspace wallpapers",
+      "integration": "upstream-assets"
+    },
+    {
+      "name": "kmenuedit",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/kmenuedit",
+      "default_branch": "master",
+      "domain": "workspace-application",
+      "description": "KDE menu editor",
+      "integration": "workspace-application"
+    },
+    {
+      "name": "plasma-integration",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/plasma-integration",
+      "default_branch": "master",
+      "domain": "design-foundation",
+      "description": "Qt platform theme integration plugins",
+      "integration": "upstream-component"
+    },
+    {
+      "name": "plasma-systemd-integration",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/plasma-systemd-integration",
+      "default_branch": "master",
+      "domain": "system-integration",
+      "description": "systemd integration; legacy maintenance review required",
+      "integration": "optional-integration"
+    },
+    {
+      "name": "workspace-mcp-server",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/workspace-mcp-server",
+      "default_branch": "master",
+      "domain": "automation",
+      "description": "MCP server for Plasma workspace; write actions require confirmation",
+      "integration": "optional-integration"
+    },
+    {
+      "name": "konsave",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/konsave",
+      "default_branch": "master",
+      "domain": "configuration-lifecycle",
+      "description": "Python profile save/apply/import/export; GPL-3.0 fork; audit before backend use",
+      "integration": "integration-reference"
+    },
+    {
+      "name": "PlasmaConfSaver",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/PlasmaConfSaver",
+      "default_branch": "master",
+      "domain": "configuration-lifecycle",
+      "description": "Plasma 5 configuration saver widget; historical compatibility reference",
+      "integration": "historical-reference"
+    },
+    {
+      "name": "penguins-wardrobe",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/penguins-wardrobe",
+      "default_branch": "main",
+      "domain": "system-provisioning",
+      "description": "Declarative Linux system customization wardrobe of costumes; related to Penguins-Eggs ecosystem",
+      "integration": "system-provisioning",
+      "upstream_source": "pieroproietti/penguins-wardrobe",
+      "license": "MIT"
+    },
+    {
+      "name": "penguins-tailor",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/penguins-tailor",
+      "default_branch": "main",
+      "domain": "system-provisioning",
+      "description": "Go CLI that retrieves and applies declarative wardrobe costumes; currently documented as tested on Debian-family distributions",
+      "integration": "system-provisioning",
+      "upstream_source": "pieroproietti/penguins-tailor",
+      "license_status": "No LICENSE file found at repository root; resolve before redistribution"
+    },
+    {
+      "name": "tokamak-session",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/tokamak-session",
+      "default_branch": "main",
+      "domain": "session-integration",
+      "description": "Unofficial side-by-side Tokamak session installer helper; MIT applies to scripts/docs only and it does not redistribute Tokamak binaries",
+      "integration": "session-integration",
+      "upstream_source": "o-abuawad/tokamak-session",
+      "license": "MIT (helper scripts/documentation only)"
+    },
+    {
+      "name": "Dexie-icons",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/Dexie-icons",
+      "default_branch": "master",
+      "domain": "design-assets",
+      "description": "Dexie icon theme based on Dex and Dexter; README declares GPLv3; verify attribution and license file",
+      "integration": "upstream-assets",
+      "upstream_source": "adhec/Dexie-icons",
+      "license_status": "GPL-3.0 declared in README; LICENSE file not found at repository root"
+    },
+    {
+      "name": "Linexin-Launcher",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/Linexin-Launcher",
+      "default_branch": "main",
+      "domain": "workspace-application",
+      "description": "Animated fullscreen application launcher plasmoid for KDE Plasma 6",
+      "integration": "workspace-application",
+      "upstream_source": "Petexy/Linexin-Launcher",
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "name": "Koi",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/Koi",
+      "default_branch": "master",
+      "domain": "theme-automation",
+      "description": "KDE Plasma light/dark theme scheduler controlling Plasma style, Qt color scheme, icon theme, GTK theme, wallpapers and profiles",
+      "integration": "optional-integration",
+      "upstream_source": "baduhai/Koi",
+      "license": "LGPL-3.0"
+    }
+  ],
+  "issue_references": [
+    {
+      "id": "KDE-412906",
+      "url": "https://bugs.kde.org/show_bug.cgi?id=412906",
+      "area": "configuration-lifecycle",
+      "requirement": "Native user-facing workflow to save the current layout/configuration as a Global Theme or profile package",
+      "status": "external-requirement-reference"
+    }
+  ]
+}
