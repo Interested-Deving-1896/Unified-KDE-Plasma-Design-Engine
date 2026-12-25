@@ -245,6 +245,72 @@
       "domain": "configuration-lifecycle",
       "description": "Plasma 5 configuration saver widget; historical compatibility reference",
       "integration": "historical-reference"
+    },
+    {
+      "name": "penguins-wardrobe",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/penguins-wardrobe",
+      "default_branch": "main",
+      "domain": "system-provisioning",
+      "description": "Declarative Linux system customization wardrobe of costumes; related to Penguins-Eggs ecosystem",
+      "integration": "system-provisioning",
+      "upstream_source": "pieroproietti/penguins-wardrobe",
+      "license": "MIT"
+    },
+    {
+      "name": "penguins-tailor",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/penguins-tailor",
+      "default_branch": "main",
+      "domain": "system-provisioning",
+      "description": "Go CLI that retrieves and applies declarative wardrobe costumes; currently documented as tested on Debian-family distributions",
+      "integration": "system-provisioning",
+      "upstream_source": "pieroproietti/penguins-tailor",
+      "license_status": "No LICENSE file found at repository root; resolve before redistribution"
+    },
+    {
+      "name": "tokamak-session",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/tokamak-session",
+      "default_branch": "main",
+      "domain": "session-integration",
+      "description": "Unofficial side-by-side Tokamak session installer helper; MIT applies to scripts/docs only and it does not redistribute Tokamak binaries",
+      "integration": "session-integration",
+      "upstream_source": "o-abuawad/tokamak-session",
+      "license": "MIT (helper scripts/documentation only)"
+    },
+    {
+      "name": "Dexie-icons",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/Dexie-icons",
+      "default_branch": "master",
+      "domain": "design-assets",
+      "description": "Dexie icon theme based on Dex and Dexter; README declares GPLv3; verify attribution and license file",
+      "integration": "upstream-assets",
+      "upstream_source": "adhec/Dexie-icons",
+      "license_status": "GPL-3.0 declared in README; LICENSE file not found at repository root"
+    },
+    {
+      "name": "Linexin-Launcher",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/Linexin-Launcher",
+      "default_branch": "main",
+      "domain": "workspace-application",
+      "description": "Animated fullscreen application launcher plasmoid for KDE Plasma 6",
+      "integration": "workspace-application",
+      "upstream_source": "Petexy/Linexin-Launcher",
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "name": "Koi",
+      "owner": "Interested-Deving-1896",
+      "url": "https://github.com/Interested-Deving-1896/Koi",
+      "default_branch": "master",
+      "domain": "theme-automation",
+      "description": "KDE Plasma light/dark theme scheduler controlling Plasma style, Qt color scheme, icon theme, GTK theme, wallpapers and profiles",
+      "integration": "optional-integration",
+      "upstream_source": "baduhai/Koi",
+      "license": "LGPL-3.0"
     }
   ],
   "issue_references": [
