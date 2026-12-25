@@ -51,6 +51,41 @@
         "Build each upstream component using its supported toolchain.",
         "No credentials in untrusted PR workflows."
       ]
+    },
+    {
+      "id": "design-system-profile",
+      "status": "reference",
+      "purpose": "Represent optional visual design systems and assets through portable tokens and target-specific adapters.",
+      "invariants": [
+        "Tokamak remains an optional, independently attributed design reference until upstream status and licensing are confirmed.",
+        "Shared tokens do not collapse KDE Neon, KairoOS, Desktop, Bigscreen, Mobile, Nano, or Maui into one runtime target.",
+        "Theme, icon, launcher, and scheduler integrations remain independently selectable and removable.",
+        "Do not copy or redistribute third-party design assets without provenance and license review.",
+        "Maintain readable contrast, reduced-motion support, and accessible interaction states when translating design references."
+      ]
+    },
+    {
+      "id": "system-costume-provisioning",
+      "status": "proposal",
+      "purpose": "Connect Penguins wardrobe definitions and tailor orchestration to image/profile assembly without conflating system provisioning with Plasma runtime.",
+      "invariants": [
+        "Wardrobe definitions are declarative inputs and must be schema-validated before use.",
+        "Costume application is a privileged system mutation and must default to dry-run/preview.",
+        "Never execute untrusted wardrobe hooks or shell commands automatically.",
+        "Package/repository changes require explicit user confirmation and a rollback or recovery plan.",
+        "Keep distro support claims tied to tested package-manager adapters; Debian-family support is not generalized to all distributions."
+      ]
+    },
+    {
+      "id": "external-design-resources",
+      "status": "inventory",
+      "purpose": "Track KDE Store and Tokamak design resources with stable source URLs and provenance.",
+      "invariants": [
+        "Unknown KDE Store item metadata remains unresolved until the item page or API is independently verified.",
+        "External design references are not treated as source-code dependencies.",
+        "Preserve attribution and source/license metadata for every imported asset.",
+        "Ignore tracking query parameters when deduplicating canonical resource URLs."
+      ]
     }
   ]
 }
