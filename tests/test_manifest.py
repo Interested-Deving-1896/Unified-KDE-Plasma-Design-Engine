@@ -30,6 +30,22 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(projects["konsave"]["integration"], "integration-reference")
         self.assertEqual(projects["PlasmaConfSaver"]["integration"], "historical-reference")
 
+    def test_new_integration_candidates_are_tracked(self):
+        manifest = MODULE.load_json(ROOT / "manifests" / "repositories.json")
+        projects = {item["name"]: item for item in manifest["repositories"]}
+        self.assertEqual(projects["penguins-wardrobe"]["integration"], "system-provisioning")
+        self.assertEqual(projects["penguins-tailor"]["integration"], "system-provisioning")
+        self.assertEqual(projects["tokamak-session"]["integration"], "session-integration")
+        self.assertEqual(projects["Linexin-Launcher"]["integration"], "workspace-application")
+
+    def test_external_design_resources_are_tracked_without_import(self):
+        resources = MODULE.load_json(ROOT / "manifests" / "design-resources.json")["resources"]
+        ids = {item["id"] for item in resources}
+        self.assertIn("tokamak-design-spec", ids)
+        self.assertIn("kde-store-1324206", ids)
+        store = next(item for item in resources if item["id"] == "kde-store-1324206")
+        self.assertEqual(store["status"], "metadata-review-required")
+
     def test_bug_412906_is_tracked(self):
         manifest = MODULE.load_json(ROOT / "manifests" / "repositories.json")
         refs = {item["id"]: item for item in manifest["issue_references"]}
