@@ -15,7 +15,7 @@ ALLOWED_INTEGRATIONS = {
     "optional-integration", "build-reference", "form-factor-shell",
     "workspace-application", "developer-tools", "setup-experience",
     "test-reference", "upstream-assets", "integration-reference",
-    "historical-reference",
+    "historical-reference", "system-provisioning", "session-integration",
 }
 
 
