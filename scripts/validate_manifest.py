@@ -86,6 +86,24 @@ def validate() -> list[str]:
     ):
         errors.append("repositories.json: KDE Bug 412906 requirement reference is missing")
 
+    design_resources = load_json(ROOT / "manifests" / "design-resources.json")
+    if design_resources.get("schema_version") != 1:
+        errors.append("design-resources.json: unsupported schema_version")
+    resources = design_resources.get("resources")
+    if not isinstance(resources, list) or not resources:
+        errors.append("design-resources.json: resources must be a non-empty list")
+        resources = []
+    resource_ids: set[str] = set()
+    for index, item in enumerate(resources):
+        if not isinstance(item, dict) or not all(isinstance(item.get(key), str) and item[key].strip() for key in ("id", "url", "role", "status")):
+            errors.append(f"design-resources[{index}]: missing required fields")
+            continue
+        if item["id"] in resource_ids:
+            errors.append(f"design-resources[{index}]: duplicate resource id {item['id']}")
+        resource_ids.add(item["id"])
+        if not item["url"].startswith(("https://", "http://")):
+            errors.append(f"design-resources[{index}]: URL must be HTTP(S)")
+
     if contracts.get("schema_version") != 1:
         errors.append("integration-contracts.json: unsupported schema_version")
     contract_items = contracts.get("contracts")
