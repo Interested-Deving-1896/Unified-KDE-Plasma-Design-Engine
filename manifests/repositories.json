@@ -274,7 +274,7 @@
       "url": "https://github.com/Interested-Deving-1896/tokamak-session",
       "default_branch": "main",
       "domain": "session-integration",
-      "description": "Unofficial side-by-side Tokamak session installer helper; MIT applies to scripts/docs only and it does not redistribute Tokamak binaries",
+      "description": "Unofficial side-by-side Tokamak session helper; MIT applies to helper scripts/docs only; privileged installer writes /opt/tokamak and /usr/share/wayland-sessions/tokamak.desktop, with optional user theme assets",
       "integration": "session-integration",
       "upstream_source": "o-abuawad/tokamak-session",
       "license": "MIT (helper scripts/documentation only)"
