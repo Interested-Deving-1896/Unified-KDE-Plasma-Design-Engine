@@ -16,9 +16,17 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        env:
+          # This repository intentionally uses SHA-256 Git object IDs.
+          # Make git init inside checkout create a compatible object database.
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: init.defaultObjectFormat
+          GIT_CONFIG_VALUE_0: sha256
         with:
           ref: ${{ github.head_ref || github.ref_name }}
           persist-credentials: false
+      - name: Verify Git object format
+        run: test "$(git rev-parse --show-object-format)" = "sha256"
       - name: Validate repository and integration manifests
         run: python3 scripts/validate_manifest.py
       - name: Run unit tests
