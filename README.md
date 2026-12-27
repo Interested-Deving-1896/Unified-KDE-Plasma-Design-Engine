@@ -10,7 +10,9 @@ This repository is an **orchestration and integration layer**, not a wholesale c
 - Preserve upstream repository boundaries and explicit dependency relationships.
 - Unify design-system, shell, application, integration, and developer-tool concerns through documented contracts.
 - Establish a safe configuration profile lifecycle: discover, select, export, validate, preview, restore, and rollback.
-- Evaluate Konsave and PlasmaConfSaver as prior-art/integration references.\n- Track optional design inputs (Tokamak, KDE Store, Dexie icons), Plasma extensions (Koi, Linexin Launcher), and isolated session tooling.\n- Evaluate Penguins wardrobe/tailor as a separate, safety-gated system-provisioning adapter.
+- Evaluate Konsave and PlasmaConfSaver as prior-art/integration references.
+- Track optional design inputs (Tokamak, KDE Store, Dexie icons), Plasma extensions (Koi, Linexin Launcher), and isolated session tooling.
+- Evaluate Penguins wardrobe/tailor as a separate, safety-gated system-provisioning adapter.
 - Translate [KDE Bug 412906](https://bugs.kde.org/show_bug.cgi?id=412906) into a testable native Global Theme export requirement.
 - Provide reproducible validation without requiring a running Plasma desktop.
 
