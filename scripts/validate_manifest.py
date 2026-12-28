@@ -17,6 +17,10 @@ ALLOWED_INTEGRATIONS = {
     "test-reference", "upstream-assets", "integration-reference",
     "historical-reference", "system-provisioning", "session-integration",
 }
+REQUIRED_TARGETS = {
+    "kde-neon", "kairoos", "plasma-desktop", "plasma-bigscreen",
+    "plasma-mobile", "plasma-nano", "maui",
+}
 
 
 def load_json(path: Path) -> dict:
@@ -103,6 +107,42 @@ def validate() -> list[str]:
         resource_ids.add(item["id"])
         if not item["url"].startswith(("https://", "http://")):
             errors.append(f"design-resources[{index}]: URL must be HTTP(S)")
+
+    compatibility = load_json(ROOT / "manifests" / "compatibility-matrix.json")
+    if compatibility.get("schema_version") != 1:
+        errors.append("compatibility-matrix.json: unsupported schema_version")
+    targets = compatibility.get("targets")
+    if not isinstance(targets, list):
+        errors.append("compatibility-matrix.json: targets must be a list")
+        targets = []
+    target_ids: set[str] = set()
+    for index, target in enumerate(targets):
+        if not isinstance(target, dict):
+            errors.append(f"compatibility-matrix.targets[{index}]: expected object")
+            continue
+        target_id = target.get("id")
+        if not isinstance(target_id, str) or not target_id.strip() or target_id in target_ids:
+            errors.append(f"compatibility-matrix.targets[{index}]: invalid or duplicate id")
+            continue
+        target_ids.add(target_id)
+        if target.get("status") == "unverified" and (target.get("plasma_version") is not None or target.get("qt_version") is not None):
+            errors.append(f"compatibility-matrix.targets[{index}]: unverified target cannot claim Plasma/Qt versions")
+        if not isinstance(target.get("evidence"), list):
+            errors.append(f"compatibility-matrix.targets[{index}]: evidence must be a list")
+    if target_ids != REQUIRED_TARGETS:
+        errors.append(f"compatibility-matrix.json: target set must remain distinct: {sorted(REQUIRED_TARGETS)}")
+
+    components = compatibility.get("components")
+    if not isinstance(components, list):
+        errors.append("compatibility-matrix.json: components must be a list")
+        components = []
+    for index, component in enumerate(components):
+        if not isinstance(component, dict) or not isinstance(component.get("target_ids"), list):
+            errors.append(f"compatibility-matrix.components[{index}]: malformed component")
+            continue
+        unknown_targets = set(component["target_ids"]) - target_ids
+        if unknown_targets:
+            errors.append(f"compatibility-matrix.components[{index}]: unknown targets {sorted(unknown_targets)}")
 
     if contracts.get("schema_version") != 1:
         errors.append("integration-contracts.json: unsupported schema_version")
