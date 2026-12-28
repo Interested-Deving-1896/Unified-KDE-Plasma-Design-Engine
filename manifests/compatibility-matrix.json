@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "policy": "Unknown means unverified, not supported or unsupported. No target compatibility is inferred from project names or upstream branches.",
+  "targets": [
+    {"id": "kde-neon", "name": "KDE Neon", "plasma_version": null, "qt_version": null, "status": "unverified", "evidence": []},
+    {"id": "kairoos", "name": "KairoOS", "plasma_version": null, "qt_version": null, "status": "unverified", "evidence": []},
+    {"id": "plasma-desktop", "name": "Plasma Desktop", "plasma_version": null, "qt_version": null, "status": "unverified", "evidence": []},
+    {"id": "plasma-bigscreen", "name": "Plasma Bigscreen", "plasma_version": null, "qt_version": null, "status": "unverified", "evidence": []},
+    {"id": "plasma-mobile", "name": "Plasma Mobile", "plasma_version": null, "qt_version": null, "status": "unverified", "evidence": []},
+    {"id": "plasma-nano", "name": "Plasma Nano", "plasma_version": null, "qt_version": null, "status": "unverified", "evidence": []},
+    {"id": "maui", "name": "Maui", "plasma_version": null, "qt_version": null, "status": "unverified", "evidence": []}
+  ],
+  "components": [
+    {"id": "penguins-tailor", "target_ids": ["kde-neon", "kairoos", "plasma-desktop", "plasma-bigscreen", "plasma-mobile", "plasma-nano", "maui"], "status": "not-a-plasma-runtime-component", "evidence": []},
+    {"id": "tokamak-session", "target_ids": ["kde-neon", "kairoos", "plasma-desktop", "plasma-bigscreen", "plasma-mobile", "plasma-nano", "maui"], "status": "unverified", "evidence": []},
+    {"id": "Linexin-Launcher", "target_ids": ["kde-neon", "kairoos", "plasma-desktop", "plasma-bigscreen", "plasma-mobile", "plasma-nano", "maui"], "status": "unverified", "evidence": []},
+    {"id": "Koi", "target_ids": ["kde-neon", "kairoos", "plasma-desktop", "plasma-bigscreen", "plasma-mobile", "plasma-nano", "maui"], "status": "unverified", "evidence": []},
+    {"id": "Dexie-icons", "target_ids": ["kde-neon", "kairoos", "plasma-desktop", "plasma-bigscreen", "plasma-mobile", "plasma-nano", "maui"], "status": "unverified", "evidence": []}
+  ]
+}
