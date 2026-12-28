@@ -266,7 +266,7 @@
       "description": "Go CLI that retrieves and applies declarative wardrobe costumes; currently documented as tested on Debian-family distributions",
       "integration": "system-provisioning",
       "upstream_source": "pieroproietti/penguins-tailor",
-      "license_status": "No LICENSE file found at repository root; resolve before redistribution"
+      "license_status": "README declares MIT License (Copyright 2026 Piero Proietti); GitHub repository license metadata is null and root LICENSE file is absent. Treat as declared-but-not-file-verified; obtain maintainer confirmation and preserve notice before redistribution"
     },
     {
       "name": "tokamak-session",
