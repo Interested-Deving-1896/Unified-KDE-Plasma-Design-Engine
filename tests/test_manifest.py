@@ -1,4 +1,4 @@
-"""Unit tests for repository inventory and safety contracts."""
+"""Unit tests for repository inventory, compatibility, and safety contracts."""
 
 import importlib.util
 from pathlib import Path
@@ -8,6 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("validate_manifest", ROOT / "scripts" / "validate_manifest.py")
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
+PREVIEW_SPEC = importlib.util.spec_from_file_location("preview_costume", ROOT / "scripts" / "preview_costume.py")
+PREVIEW = importlib.util.module_from_spec(PREVIEW_SPEC)
+PREVIEW_SPEC.loader.exec_module(PREVIEW)
 
 
 class ManifestTests(unittest.TestCase):
@@ -50,6 +53,36 @@ class ManifestTests(unittest.TestCase):
         manifest = MODULE.load_json(ROOT / "manifests" / "repositories.json")
         refs = {item["id"]: item for item in manifest["issue_references"]}
         self.assertIn("412906", refs["KDE-412906"]["url"])
+
+    def test_all_runtime_targets_remain_distinct_and_unverified(self):
+        matrix = MODULE.load_json(ROOT / "manifests" / "compatibility-matrix.json")
+        self.assertEqual(
+            {item["id"] for item in matrix["targets"]},
+            {"kde-neon", "kairoos", "plasma-desktop", "plasma-bigscreen", "plasma-mobile", "plasma-nano", "maui"},
+        )
+        for target in matrix["targets"]:
+            self.assertEqual(target["status"], "unverified")
+            self.assertIsNone(target["plasma_version"])
+            self.assertIsNone(target["qt_version"])
+
+    def test_preview_planner_only_formats_declared_changes(self):
+        plan = PREVIEW.build_plan({
+            "schema_version": 1,
+            "packages_add": ["plasma-widgets"],
+            "files_write": ["~/.config/example.conf"],
+        })
+        self.assertEqual(plan, [
+            "packages_add: plasma-widgets",
+            "files_write: ~/.config/example.conf",
+        ])
+
+    def test_preview_planner_rejects_hooks(self):
+        with self.assertRaisesRegex(ValueError, "hooks"):
+            PREVIEW.build_plan({"schema_version": 1, "hooks": ["echo unsafe"]})
+
+    def test_preview_planner_rejects_malformed_fields(self):
+        with self.assertRaisesRegex(ValueError, "packages_add"):
+            PREVIEW.build_plan({"schema_version": 1, "packages_add": ["ok", 3]})
 
 
 if __name__ == "__main__":
