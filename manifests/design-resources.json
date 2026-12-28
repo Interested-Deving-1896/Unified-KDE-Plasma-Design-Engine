@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "policy": "External references only. No external assets or executable code are downloaded, copied, or run by this inventory.",
+  "resources": [
+    {
+      "id": "tokamak-design-spec",
+      "url": "https://nicco.love/tokamak/design/",
+      "role": "design-system-specification",
+      "status": "experimental-personal-proposal",
+      "owner": "Niccolò Venerandi",
+      "notes": "Materials (Pastel, Frost, Glaze, Veil), motion, and iconography specification. Treat as optional reference, not KDE policy or an adopted upstream standard.",
+      "tracking_aliases": [
+        "https://nicco.love/tokamak/design/?ref=thelibre.news"
+      ],
+      "license_status": "No reuse license verified from the design page; obtain permission/license details before copying assets or text."
+    },
+    {
+      "id": "kde-store-1324206",
+      "url": "https://store.kde.org/p/1324206",
+      "role": "third-party-plasma-design-resource",
+      "status": "metadata-review-required",
+      "notes": "KDE Store page could not be retrieved in this review; item title, author, package type, Plasma compatibility, and license remain unverified. Do not import or install until verified."
+    }
+  ]
+}
