@@ -49,6 +49,19 @@ class ManifestTests(unittest.TestCase):
         store = next(item for item in resources if item["id"] == "kde-store-1324206")
         self.assertEqual(store["status"], "metadata-review-required")
 
+    def test_upstream_license_declarations_remain_qualified(self):
+        manifest = MODULE.load_json(ROOT / "manifests" / "repositories.json")
+        projects = {item["name"]: item for item in manifest["repositories"]}
+        tailor = projects["penguins-tailor"]["license_status"].lower()
+        dexie = projects["Dexie-icons"]["license_status"].lower()
+        self.assertIn("readme declares mit", tailor)
+        self.assertIn("metadata is null", tailor)
+        self.assertIn("root license file is absent", tailor)
+        self.assertIn("readme declares gplv3", dexie)
+        self.assertIn("metadata is null", dexie)
+        self.assertIn("dexter", dexie)
+        self.assertIn("before redistribution", dexie)
+
     def test_bug_412906_is_tracked(self):
         manifest = MODULE.load_json(ROOT / "manifests" / "repositories.json")
         refs = {item["id"]: item for item in manifest["issue_references"]}
