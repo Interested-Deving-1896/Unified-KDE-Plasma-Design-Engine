@@ -188,7 +188,7 @@ class WardrobeV2PreviewTests(unittest.TestCase):
     def test_rejects_accessory_cycles(self):
         accessory = self.root / "accessories" / "multimedia"
         (accessory / "debian.yaml").write_text(
-            "name: multimedia\nsequence:\n  accessories: [multimedia]\n", encoding="utf-8"
+            "name: multimedia\ndistributions: [trixie]\nsequence:\n  accessories: [multimedia]\n", encoding="utf-8"
         )
         with self.assertRaisesRegex(ValueError, "cycle"):
             self.plan()
