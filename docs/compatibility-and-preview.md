@@ -28,7 +28,7 @@ python3 scripts/preview_wardrobe_v2.py \
   --distribution trixie
 ```
 
-The adapter uses PyYAML's `SafeLoader` (with duplicate-key rejection). It follows the documented recipe preference: `index.yaml`, then `index.yml`; if neither exists, it selects the requested distribution's `.yaml`/ `.yml` recipe. An `index` recipe's declared `distribution` or `distributions` list is checked against the requested codename. Accessory names are resolved under the supplied v2 root, recursively, with cycle and path-traversal checks.
+The adapter uses PyYAML's `SafeLoader` (with duplicate-key rejection). It follows the documented recipe preference: `index.yaml`, then `index.yml`; if neither exists, it selects the requested distribution's `.yaml`/ `.yml` recipe. An `index` recipe's declared `distribution` or `distributions` list is checked against the requested codename. For fallback files, the adapter first checks an exact codename filename, then inspects YAML candidates and selects only a single file whose declared distribution list includes the requested codename. This supports upstream family filenames such as `debian.yaml` declaring `trixie`; ambiguous matches fail closed. Accessory names are resolved under the supplied v2 root, recursively, with cycle and path-traversal checks.
 
 The preview reports package intent and maps regular files under `sysroot/` to their intended absolute destination paths. It does not read/copy file contents or apply overlays. Package availability is not checked.
 
