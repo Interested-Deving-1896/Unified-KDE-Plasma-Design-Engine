@@ -49,3 +49,12 @@ This is a read-only planner, not a complete Tailor implementation, installer, co
 - Add target-specific build images and pinned dependency/toolchain records before claiming Plasma/Qt support.
 - Design a separate reviewed policy for any future support of repository operations, preseed, branding, scripts, shell commands, or actual sysroot application.
 - Keep all installers, hooks, privileged changes, and live system mutations outside pull-request CI.
+
+
+## Disposable preview validation environment
+
+The `.github/workflows/disposable-preview-vm.yml` workflow runs the repository validator and complete unit-test suite on the standard GitHub-hosted `ubuntu-24.04` runner. GitHub documents standard hosted runner jobs as receiving a fresh VM for each job, which is decommissioned after the job completes. The workflow records the run ID, runner OS/architecture, image metadata when supplied, kernel identity, and OS release in its logs so the execution environment can be inspected after the run.
+
+This is a disposable hosted CI VM for unprivileged preview validation—not a nested VM, a BDFS/Incus guest, a reproducible distro build image, or a security boundary for running untrusted installers. The workflow does not invoke `sudo`, install system packages, run Tailor, execute recipe commands, mount filesystems, or apply sysroot overlays. The only dependency installation is the pinned Python parser in the job's ephemeral user environment. A successful run proves the tested repository code works on that runner image; it does not prove Plasma/Qt compatibility or validate a target distribution build.
+
+The workflow intentionally uses the standard `ubuntu-24.04` VM label rather than `ubuntu-slim`, because GitHub documents `ubuntu-slim` as a container on a shared VM rather than a full VM instance.
