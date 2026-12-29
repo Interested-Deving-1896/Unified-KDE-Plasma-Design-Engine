@@ -1,0 +1,50 @@
+name: Disposable preview VM validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches:
+      - fsa/disposable-preview-vm-validation
+
+permissions:
+  contents: read
+
+jobs:
+  preview-validation:
+    name: Read-only preview checks on a fresh Ubuntu VM
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: init.defaultObjectFormat
+          GIT_CONFIG_VALUE_0: sha256
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          persist-credentials: false
+
+      - name: Record disposable runner identity
+        run: |
+          echo "GitHub run: ${GITHUB_RUN_ID}"
+          echo "GitHub run attempt: ${GITHUB_RUN_ATTEMPT}"
+          echo "Runner OS: ${RUNNER_OS}"
+          echo "Runner architecture: ${RUNNER_ARCH}"
+          echo "Runner image: ${ImageOS:-unknown}"
+          echo "Runner image version: ${ImageVersion:-unknown}"
+          uname -a
+          cat /etc/os-release
+
+      - name: Verify SHA-256 Git object format
+        run: test "$(git rev-parse --show-object-format)" = "sha256"
+
+      - name: Install pinned preview parser
+        run: python3 -m pip install --disable-pip-version-check --requirement requirements-preview.txt
+
+      - name: Validate repository manifests
+        run: python3 scripts/validate_manifest.py
+
+      - name: Run all regression tests
+        run: python3 -m unittest discover -s tests -v
