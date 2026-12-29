@@ -2,6 +2,7 @@
 
 import importlib.util
 from pathlib import Path
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,6 +12,9 @@ SPEC.loader.exec_module(MODULE)
 PREVIEW_SPEC = importlib.util.spec_from_file_location("preview_costume", ROOT / "scripts" / "preview_costume.py")
 PREVIEW = importlib.util.module_from_spec(PREVIEW_SPEC)
 PREVIEW_SPEC.loader.exec_module(PREVIEW)
+WARDROBE_SPEC = importlib.util.spec_from_file_location("preview_wardrobe_v2", ROOT / "scripts" / "preview_wardrobe_v2.py")
+WARDROBE = importlib.util.module_from_spec(WARDROBE_SPEC)
+WARDROBE_SPEC.loader.exec_module(WARDROBE)
 
 
 class ManifestTests(unittest.TestCase):
@@ -96,6 +100,98 @@ class ManifestTests(unittest.TestCase):
     def test_preview_planner_rejects_malformed_fields(self):
         with self.assertRaisesRegex(ValueError, "packages_add"):
             PREVIEW.build_plan({"schema_version": 1, "packages_add": ["ok", 3]})
+
+
+class WardrobeV2PreviewTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name) / "v2"
+        self.costume = self.root / "costumes" / "sample"
+        self.costume.mkdir(parents=True)
+        (self.costume / "index.yaml").write_text(
+            "name: sample\ndistributions: [trixie]\n"
+            "sequence:\n  packages: [plasma-workspace]\n"
+            "  accessories: [multimedia]\n",
+            encoding="utf-8",
+        )
+        accessory = self.root / "accessories" / "multimedia"
+        accessory.mkdir(parents=True)
+        (accessory / "debian.yaml").write_text(
+            "name: multimedia\ndistributions: [trixie]\n"
+            "sequence:\n  packages: [vlc]\n",
+            encoding="utf-8",
+        )
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def plan(self):
+        return WARDROBE.build_wardrobe_plan(self.costume, self.root, "trixie")
+
+    def test_resolves_index_recipe_and_nested_distribution_accessory(self):
+        plan = self.plan()
+        self.assertTrue(any("recipe: sample (sample)" in line for line in plan))
+        self.assertIn("package intent: plasma-workspace (availability not checked)", plan)
+        self.assertTrue(any("recipe: accessories/multimedia (multimedia)" in line for line in plan))
+        self.assertIn("package intent: vlc (availability not checked)", plan)
+
+    def test_lists_sysroot_targets_without_copying(self):
+        target = self.costume / "sysroot" / "usr" / "share" / "plasma" / "theme"
+        target.mkdir(parents=True)
+        (target / "metadata.desktop").write_text("[Desktop Entry]\n", encoding="utf-8")
+        self.assertIn(
+            "sysroot overlay intent: /usr/share/plasma/theme/metadata.desktop (content not copied; review required)",
+            self.plan(),
+        )
+
+    def test_rejects_sequence_commands(self):
+        (self.costume / "index.yaml").write_text(
+            "name: unsafe\nsequence:\n  cmds: ['echo unsafe']\n", encoding="utf-8"
+        )
+        with self.assertRaisesRegex(ValueError, "sequence.cmds"):
+            self.plan()
+
+    def test_rejects_repository_operations(self):
+        (self.costume / "index.yaml").write_text(
+            "name: unsafe\nsequence:\n  repositories:\n    update: true\n", encoding="utf-8"
+        )
+        with self.assertRaisesRegex(ValueError, "repository configuration"):
+            self.plan()
+
+    def test_rejects_distribution_mismatch(self):
+        with self.assertRaisesRegex(ValueError, "not requested"):
+            WARDROBE.build_wardrobe_plan(self.costume, self.root, "bookworm")
+
+    def test_rejects_preseed_and_script_payloads(self):
+        (self.costume / "packages.preseed").write_text("unsafe\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "packages.preseed"):
+            self.plan()
+        (self.costume / "packages.preseed").unlink()
+        (self.costume / "scripts").mkdir()
+        with self.assertRaisesRegex(ValueError, "recipe scripts"):
+            self.plan()
+
+    def test_rejects_duplicate_yaml_keys(self):
+        (self.costume / "index.yaml").write_text(
+            "name: sample\nname: overwritten\nsequence: {}\n", encoding="utf-8"
+        )
+        with self.assertRaisesRegex(ValueError, "duplicate YAML key"):
+            self.plan()
+
+    def test_rejects_accessory_path_traversal(self):
+        (self.costume / "index.yaml").write_text(
+            "name: sample\nsequence:\n  accessories: ['../../outside']\n", encoding="utf-8"
+        )
+        with self.assertRaisesRegex(ValueError, "unsafe accessory"):
+            self.plan()
+
+    def test_rejects_accessory_cycles(self):
+        accessory = self.root / "accessories" / "multimedia"
+        (accessory / "debian.yaml").write_text(
+            "name: multimedia\nsequence:\n  accessories: [multimedia]\n", encoding="utf-8"
+        )
+        with self.assertRaisesRegex(ValueError, "cycle"):
+            self.plan()
 
 
 if __name__ == "__main__":
