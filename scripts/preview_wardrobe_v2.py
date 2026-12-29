@@ -8,6 +8,7 @@ or file overlays. Unsupported mutation surfaces fail closed.
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path, PurePosixPath
 import sys
 from typing import Any
@@ -110,7 +111,7 @@ def _sysroot_targets(recipe_dir: Path) -> list[str]:
     if sysroot.is_symlink() or not sysroot.is_dir():
         raise ValueError(f"sysroot must be a real directory: {sysroot}")
     targets: list[str] = []
-    for current, dirs, files in __import__("os").walk(sysroot, followlinks=False):
+    for current, dirs, files in os.walk(sysroot, followlinks=False):
         current_path = Path(current)
         for name in list(dirs):
             candidate = current_path / name
@@ -210,6 +211,10 @@ def build_wardrobe_plan(recipe_dir: Path, wardrobe_root: Path, distribution: str
             if not parts:
                 raise ValueError(f"empty accessory reference in {recipe_path}")
             child = wardrobe_root.joinpath("accessories", *parts)
+            try:
+                child.resolve().relative_to(wardrobe_root.resolve())
+            except ValueError as exc:
+                raise ValueError(f"accessory path escapes Wardrobe root: {accessory!r}") from exc
             visit(child, "accessories/" + "/".join(parts))
         active.remove(resolved)
         visited.add(resolved)
