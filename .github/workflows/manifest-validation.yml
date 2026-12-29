@@ -7,6 +7,7 @@ on:
     branches:
       - fsa/initial-unified-plasma-architecture
       - fsa/compatibility-and-preview-hardening
+      - fsa/upstream-license-and-provenance-audit
 
 permissions:
   contents: read

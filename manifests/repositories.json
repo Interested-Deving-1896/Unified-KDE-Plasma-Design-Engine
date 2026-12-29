@@ -266,7 +266,7 @@
       "description": "Go CLI that retrieves and applies declarative wardrobe costumes; currently documented as tested on Debian-family distributions",
       "integration": "system-provisioning",
       "upstream_source": "pieroproietti/penguins-tailor",
-      "license_status": "No LICENSE file found at repository root; resolve before redistribution"
+      "license_status": "README declares MIT License (Copyright 2026 Piero Proietti); GitHub repository license metadata is null and root LICENSE file is absent. Treat as declared-but-not-file-verified; obtain maintainer confirmation and preserve notice before redistribution"
     },
     {
       "name": "tokamak-session",
@@ -285,10 +285,10 @@
       "url": "https://github.com/Interested-Deving-1896/Dexie-icons",
       "default_branch": "master",
       "domain": "design-assets",
-      "description": "Dexie icon theme based on Dex and Dexter; README declares GPLv3; verify attribution and license file",
+      "description": "Dexie icon theme based on Dex and Dexter; README declares GPLv3 and credits the Dexter icon repository; verify upstream asset provenance and license chain",
       "integration": "upstream-assets",
       "upstream_source": "adhec/Dexie-icons",
-      "license_status": "GPL-3.0 declared in README; LICENSE file not found at repository root"
+      "license_status": "README declares GPLv3, but GitHub repository license metadata is null and root LICENSE file is absent. README credits Dexter icon assets; verify source asset license and attribution chain before redistribution"
     },
     {
       "name": "Linexin-Launcher",
