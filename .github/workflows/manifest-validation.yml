@@ -8,6 +8,7 @@ on:
       - fsa/initial-unified-plasma-architecture
       - fsa/compatibility-and-preview-hardening
       - fsa/upstream-license-and-provenance-audit
+      - fsa/wardrobe-v2-safe-preview
 
 permissions:
   contents: read
@@ -29,6 +30,8 @@ jobs:
           persist-credentials: false
       - name: Verify Git object format
         run: test "$(git rev-parse --show-object-format)" = "sha256"
+      - name: Install pinned preview parser
+        run: python3 -m pip install --disable-pip-version-check --requirement requirements-preview.txt
       - name: Validate repository, integration, and compatibility manifests
         run: python3 scripts/validate_manifest.py
       - name: Run unit tests
