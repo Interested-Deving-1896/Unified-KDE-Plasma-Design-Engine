@@ -59,17 +59,37 @@ def _load_recipe(path: Path) -> dict[str, Any]:
 
 
 def select_recipe(recipe_dir: Path, distribution: str) -> Path:
-    """Mirror the documented v2 preference: index first, then distro files."""
+    """Prefer index recipes; otherwise match a distro-specific recipe by its declared codenames."""
     for name in ("index.yaml", "index.yml"):
         candidate = recipe_dir / name
         if candidate.is_file():
             return candidate
-    for name in (f"{distribution}.yaml", f"{distribution}.yml"):
-        candidate = recipe_dir / name
+
+    exact = [
+        recipe_dir / f"{distribution}.yaml",
+        recipe_dir / f"{distribution}.yml",
+    ]
+    for candidate in exact:
         if candidate.is_file():
             return candidate
+
+    matches: list[Path] = []
+    for candidate in sorted((*recipe_dir.glob("*.yaml"), *recipe_dir.glob("*.yml"))):
+        recipe = _load_recipe(candidate)
+        declared = recipe.get("distribution", recipe.get("distributions"))
+        values = [declared] if isinstance(declared, str) else declared
+        if isinstance(values, list) and distribution in values:
+            matches.append(candidate)
+    if len(matches) == 1:
+        return matches[0]
+    if len(matches) > 1:
+        raise ValueError(
+            f"multiple recipe files in {recipe_dir} declare distribution {distribution!r}; "
+            "select a single unambiguous recipe"
+        )
     raise ValueError(
-        f"no index.yaml/index.yml or {distribution}.yaml/{distribution}.yml in {recipe_dir}"
+        f"no recipe in {recipe_dir} matches distribution {distribution!r}; "
+        "fallback files must declare supported distribution codenames"
     )
 
 
