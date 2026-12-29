@@ -15,6 +15,9 @@ PREVIEW_SPEC.loader.exec_module(PREVIEW)
 WARDROBE_SPEC = importlib.util.spec_from_file_location("preview_wardrobe_v2", ROOT / "scripts" / "preview_wardrobe_v2.py")
 WARDROBE = importlib.util.module_from_spec(WARDROBE_SPEC)
 WARDROBE_SPEC.loader.exec_module(WARDROBE)
+BUILD_SPEC = importlib.util.spec_from_file_location("validate_build_profiles", ROOT / "scripts" / "validate_build_profiles.py")
+BUILD = importlib.util.module_from_spec(BUILD_SPEC)
+BUILD_SPEC.loader.exec_module(BUILD)
 
 
 class ManifestTests(unittest.TestCase):
@@ -192,6 +195,37 @@ class WardrobeV2PreviewTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "cycle"):
             self.plan()
+
+
+class BuildProfileContractTests(unittest.TestCase):
+    def test_planning_profiles_are_valid_and_non_executable(self):
+        self.assertEqual(BUILD.validate(), [])
+        profiles = MODULE.load_json(ROOT / "manifests" / "build-profiles.json")["profiles"]
+        self.assertEqual({item["id"] for item in profiles}, {"kde-neon", "kairoos"})
+        self.assertTrue(all(item["status"] == "planning" for item in profiles))
+        self.assertTrue(all(item["execution_enabled"] is False for item in profiles))
+
+    def test_pinned_profile_without_digest_and_evidence_fails_closed(self):
+        import json
+        data = MODULE.load_json(ROOT / "manifests" / "build-profiles.json")
+        profile = data["profiles"][0]
+        profile.update({
+            "status": "pinned",
+            "distribution": "example",
+            "release": "1",
+            "base_image": "example:latest",
+            "base_image_digest": None,
+            "toolchain": "toolchain",
+            "source_lock": "sources.lock",
+            "build_system": "cmake",
+            "build_command": "cmake --build build",
+        })
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "profiles.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            errors = BUILD.validate(path)
+        self.assertTrue(any("sha256 image digest" in error for error in errors))
+        self.assertTrue(any("requires evidence" in error for error in errors))
 
 
 if __name__ == "__main__":

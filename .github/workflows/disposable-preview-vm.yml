@@ -46,5 +46,8 @@ jobs:
       - name: Validate repository manifests
         run: python3 scripts/validate_manifest.py
 
+      - name: Validate target build planning contracts
+        run: python3 scripts/validate_build_profiles.py
+
       - name: Run all regression tests
         run: python3 -m unittest discover -s tests -v

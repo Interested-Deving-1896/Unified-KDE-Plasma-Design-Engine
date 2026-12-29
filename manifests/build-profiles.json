@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "policy": "Planning contract only. No target image, package repository, source revision, or toolchain is claimed pinned until exact immutable identifiers and evidence are recorded. No build or provisioning is enabled by this manifest.",
+  "profiles": [
+    {
+      "id": "kde-neon",
+      "target_id": "kde-neon",
+      "status": "planning",
+      "distribution": null,
+      "release": null,
+      "architecture": "x86_64",
+      "base_image": null,
+      "base_image_digest": null,
+      "toolchain": null,
+      "source_lock": null,
+      "build_system": null,
+      "build_command": null,
+      "network_policy": "not-defined",
+      "artifact_policy": "not-defined",
+      "execution_enabled": false,
+      "blockers": [
+        "Select and verify an immutable KDE Neon build image reference and digest.",
+        "Record the exact Neon/Ubuntu release and architecture from that image.",
+        "Pin Qt, KDE Frameworks, Plasma, compiler, CMake, Ninja, and dependency inputs.",
+        "Define source revisions and dependency closure without assuming repository default branches.",
+        "Define unprivileged build, network, cache, artifact, and provenance policies."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "kairoos",
+      "target_id": "kairoos",
+      "status": "planning",
+      "distribution": null,
+      "release": null,
+      "architecture": "x86_64",
+      "base_image": null,
+      "base_image_digest": null,
+      "toolchain": null,
+      "source_lock": null,
+      "build_system": null,
+      "build_command": null,
+      "network_policy": "not-defined",
+      "artifact_policy": "not-defined",
+      "execution_enabled": false,
+      "blockers": [
+        "Identify the authoritative KairoOS source, release identity, and supported architecture.",
+        "Select and verify an immutable KairoOS build image reference and digest.",
+        "Pin Qt, KDE Frameworks, Plasma, compiler, CMake, Ninja, and dependency inputs.",
+        "Define source revisions and dependency closure without assuming repository default branches.",
+        "Define unprivileged build, network, cache, artifact, and provenance policies."
+      ],
+      "evidence": []
+    }
+  ]
+}
