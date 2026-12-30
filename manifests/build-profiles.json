@@ -5,6 +5,7 @@
     {
       "id": "kde-neon",
       "target_id": "kde-neon",
+      "profile_kind": "development-environment",
       "status": "planning",
       "distribution": null,
       "release": null,
@@ -35,6 +36,7 @@
     {
       "id": "kairoos",
       "target_id": "kairoos",
+      "profile_kind": "unclassified-project",
       "status": "planning",
       "distribution": null,
       "release": null,
