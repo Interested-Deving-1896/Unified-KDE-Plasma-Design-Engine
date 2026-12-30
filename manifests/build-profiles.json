@@ -19,13 +19,18 @@
       "artifact_policy": "not-defined",
       "execution_enabled": false,
       "blockers": [
-        "Select and verify an immutable KDE Neon build image reference and digest.",
-        "Record the exact Neon/Ubuntu release and architecture from that image.",
+        "KDE neon documents daily developer container images at invent-registry.kde.org/neon/docker-images; choose a suitable flavour and resolve its immutable manifest digest before using it as a build environment.",
+        "The published developer/unstable/testing/user image tags are moving references, not immutable pins; no digest has been verified.",
+        "Record the exact Neon/Ubuntu release and architecture from the selected image.",
         "Pin Qt, KDE Frameworks, Plasma, compiler, CMake, Ninja, and dependency inputs.",
         "Define source revisions and dependency closure without assuming repository default branches.",
         "Define unprivileged build, network, cache, artifact, and provenance policies."
       ],
-      "evidence": []
+      "evidence": [
+        "https://neon.kde.org/download/develop",
+        "https://community.kde.org/Neon/Containers",
+        "https://neon.kde.org/faq.php"
+      ]
     },
     {
       "id": "kairoos",
@@ -44,13 +49,17 @@
       "artifact_policy": "not-defined",
       "execution_enabled": false,
       "blockers": [
-        "Identify the authoritative KairoOS source, release identity, and supported architecture.",
-        "Select and verify an immutable KairoOS build image reference and digest.",
-        "Pin Qt, KDE Frameworks, Plasma, compiler, CMake, Ninja, and dependency inputs.",
+        "The current Interested-Deving-1896/KairoOS repository is a fork of GaelRomay/KairoOS and describes a web-based OS based on the Plasmium interface and ThoriumOS with Brunch; confirm whether this is the intended target before treating KairoOS as a Linux distribution build.",
+        "The fork has no published releases and its inspected main branch is an old source snapshot; establish the intended source-of-truth repositories, supported hardware, build workflow, and release identity.",
+        "Identify and pin the exact ThoriumOS/ChromeOS and Brunch source inputs and their compatibility relationship, if they remain part of the intended build.",
+        "Only after target classification, select and verify an immutable build image reference and digest.",
         "Define source revisions and dependency closure without assuming repository default branches.",
         "Define unprivileged build, network, cache, artifact, and provenance policies."
       ],
-      "evidence": []
+      "evidence": [
+        "https://github.com/Interested-Deving-1896/KairoOS",
+        "https://github.com/GaelRomay/KairoOS"
+      ]
     }
   ]
 }
