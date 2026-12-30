@@ -219,6 +219,7 @@ class BuildProfileContractTests(unittest.TestCase):
             "source_lock": "sources.lock",
             "build_system": "cmake",
             "build_command": "cmake --build build",
+            "evidence": [],
         })
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "profiles.json"
