@@ -191,7 +191,9 @@ class WardrobeV2PreviewTests(unittest.TestCase):
     def test_rejects_accessory_cycles(self):
         accessory = self.root / "accessories" / "multimedia"
         (accessory / "debian.yaml").write_text(
-            "name: multimedia\ndistributions: [trixie]\nsequence:\n  accessories: [multimedia]\n", encoding="utf-8"
+            "name: multimedia\ndistributions: [trixie]\n"
+            "sequence:\n  accessories: [multimedia]\n",
+            encoding="utf-8",
         )
         with self.assertRaisesRegex(ValueError, "cycle"):
             self.plan()
@@ -204,6 +206,21 @@ class BuildProfileContractTests(unittest.TestCase):
         self.assertEqual({item["id"] for item in profiles}, {"kde-neon", "kairoos"})
         self.assertTrue(all(item["status"] == "planning" for item in profiles))
         self.assertTrue(all(item["execution_enabled"] is False for item in profiles))
+        kinds = {item["id"]: item["profile_kind"] for item in profiles}
+        self.assertEqual(kinds, {
+            "kde-neon": "development-environment",
+            "kairoos": "unclassified-project",
+        })
+
+    def test_profile_kind_cannot_be_silently_reclassified(self):
+        import json
+        data = MODULE.load_json(ROOT / "manifests" / "build-profiles.json")
+        data["profiles"][1]["profile_kind"] = "distribution-image"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "profiles.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            errors = BUILD.validate(path)
+        self.assertTrue(any("profile_kind does not match" in error for error in errors))
 
     def test_pinned_profile_without_digest_and_evidence_fails_closed(self):
         import json
