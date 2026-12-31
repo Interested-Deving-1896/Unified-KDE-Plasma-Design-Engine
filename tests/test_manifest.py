@@ -245,6 +245,15 @@ class BuildProfileContractTests(unittest.TestCase):
         self.assertTrue(any("sha256 image digest" in error for error in errors))
         self.assertTrue(any("requires evidence" in error for error in errors))
 
+    def test_kairoos_remains_unclassified_and_panel_script_is_a_blocker(self):
+        profiles = MODULE.load_json(ROOT / "manifests" / "build-profiles.json")["profiles"]
+        kairoos = next(item for item in profiles if item["id"] == "kairoos")
+        self.assertEqual(kairoos["profile_kind"], "unclassified-project")
+        self.assertEqual(kairoos["status"], "planning")
+        self.assertIs(kairoos["execution_enabled"], False)
+        self.assertTrue(any("removes every existing Plasma panel" in item for item in kairoos["blockers"]))
+        self.assertTrue((ROOT / "docs" / "kairoos-source-audit.md").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
