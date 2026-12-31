@@ -31,6 +31,14 @@ This repository is an **orchestration and integration layer**, not a wholesale c
 
 See [architecture](docs/architecture.md), [configuration lifecycle](docs/configuration-lifecycle.md), [security model](docs/security-model.md), [additional integrations](docs/additional-integrations.md), [repository manifest](manifests/repositories.json), [design resources](manifests/design-resources.json), [compatibility matrix](manifests/compatibility-matrix.json), [compatibility/preview guidance](docs/compatibility-and-preview.md), and [upstream license/provenance audit](docs/upstream-license-provenance-audit.md), and [reproducible target-build contracts](docs/reproducible-target-builds.md), and [target input discovery](docs/target-input-discovery.md).
 
+## Read-only Plasma panel preview
+
+```bash
+python3 scripts/preview_plasma_panel_layout.py examples/plasma-panel-layout.json
+```
+
+This validates and prints a restricted declarative panel layout. It does not inspect or change a live Plasma session, execute scripts, call DBus, or apply configuration. See [panel-layout preview documentation](docs/plasma-panel-layout-preview.md).
+
 ## Initial validation
 
 ```bash
