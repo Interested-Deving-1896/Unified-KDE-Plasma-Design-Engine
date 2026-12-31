@@ -26,7 +26,7 @@ def build_plan(data: object) -> list[str]:
     unknown = set(data) - ROOT_KEYS
     if unknown:
         raise ValueError(f"unsupported layout keys: {', '.join(sorted(unknown))}")
-    if data.get("schema_version") != 1:
+    if isinstance(data.get("schema_version"), bool) or data.get("schema_version") != 1:
         raise ValueError("schema_version must be 1")
     profile_id = data.get("profile_id")
     if not isinstance(profile_id, str) or not profile_id.strip():
@@ -51,7 +51,7 @@ def build_plan(data: object) -> list[str]:
         seen_ids.add(panel_id)
 
         location = panel.get("location")
-        if location not in ALLOWED_LOCATIONS:
+        if not isinstance(location, str) or location not in ALLOWED_LOCATIONS:
             raise ValueError(f"panels[{index}].location must be one of {sorted(ALLOWED_LOCATIONS)}")
         height = panel.get("height")
         if isinstance(height, bool) or not isinstance(height, int) or not 24 <= height <= 256:
