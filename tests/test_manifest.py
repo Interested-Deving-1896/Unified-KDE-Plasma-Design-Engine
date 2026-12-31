@@ -153,6 +153,16 @@ class PlasmaPanelLayoutPreviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "widget ID strings"):
             PANEL.build_plan(data)
 
+    def test_rejects_non_string_location_and_boolean_schema_version(self):
+        data = MODULE.load_json(ROOT / "examples" / "plasma-panel-layout.json")
+        data["panels"][0]["location"] = ["bottom"]
+        with self.assertRaisesRegex(ValueError, "location"):
+            PANEL.build_plan(data)
+        data = MODULE.load_json(ROOT / "examples" / "plasma-panel-layout.json")
+        data["schema_version"] = True
+        with self.assertRaisesRegex(ValueError, "schema_version"):
+            PANEL.build_plan(data)
+
 class WardrobeV2PreviewTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
