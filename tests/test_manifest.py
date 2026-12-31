@@ -19,6 +19,11 @@ BUILD_SPEC = importlib.util.spec_from_file_location("validate_build_profiles", R
 BUILD = importlib.util.module_from_spec(BUILD_SPEC)
 BUILD_SPEC.loader.exec_module(BUILD)
 
+PANEL_SPEC = importlib.util.spec_from_file_location(
+    "preview_plasma_panel_layout", ROOT / "scripts" / "preview_plasma_panel_layout.py"
+)
+PANEL = importlib.util.module_from_spec(PANEL_SPEC)
+PANEL_SPEC.loader.exec_module(PANEL)
 
 class ManifestTests(unittest.TestCase):
     def test_manifest_is_valid(self):
@@ -104,6 +109,49 @@ class ManifestTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "packages_add"):
             PREVIEW.build_plan({"schema_version": 1, "packages_add": ["ok", 3]})
 
+
+class PlasmaPanelLayoutPreviewTests(unittest.TestCase):
+    def test_example_layout_produces_read_only_plan(self):
+        data = MODULE.load_json(ROOT / "examples" / "plasma-panel-layout.json")
+        plan = PANEL.build_plan(data)
+        self.assertIn("panel main-bottom: location=bottom, height=48", plan)
+        self.assertIn("  widget: org.kde.plasma.digitalclock", plan)
+        self.assertTrue(any("preview-only" in line for line in plan))
+
+    def test_rejects_arbitrary_script_and_destructive_keys(self):
+        data = {"schema_version": 1, "profile_id": "unsafe", "panels": [], "script": "panels().forEach(panel => panel.remove())"}
+        with self.assertRaisesRegex(ValueError, "unsupported layout keys"):
+            PANEL.build_plan(data)
+        data.pop("script")
+        data["remove_existing"] = True
+        with self.assertRaisesRegex(ValueError, "unsupported layout keys"):
+            PANEL.build_plan(data)
+
+    def test_rejects_unknown_widget_ids(self):
+        data = MODULE.load_json(ROOT / "examples" / "plasma-panel-layout.json")
+        data["panels"][0]["widgets"].append("org.example.arbitrary")
+        with self.assertRaisesRegex(ValueError, "unsupported widget IDs"):
+            PANEL.build_plan(data)
+
+    def test_rejects_duplicate_panel_and_widget_ids(self):
+        data = MODULE.load_json(ROOT / "examples" / "plasma-panel-layout.json")
+        data["panels"].append(dict(data["panels"][0]))
+        with self.assertRaisesRegex(ValueError, "unique"):
+            PANEL.build_plan(data)
+        data = MODULE.load_json(ROOT / "examples" / "plasma-panel-layout.json")
+        data["panels"][0]["widgets"].append(data["panels"][0]["widgets"][0])
+        with self.assertRaisesRegex(ValueError, "duplicate widget"):
+            PANEL.build_plan(data)
+
+    def test_rejects_invalid_height_and_non_string_widget(self):
+        data = MODULE.load_json(ROOT / "examples" / "plasma-panel-layout.json")
+        data["panels"][0]["height"] = True
+        with self.assertRaisesRegex(ValueError, "height"):
+            PANEL.build_plan(data)
+        data = MODULE.load_json(ROOT / "examples" / "plasma-panel-layout.json")
+        data["panels"][0]["widgets"][0] = {"id": "org.kde.plasma.kickoff"}
+        with self.assertRaisesRegex(ValueError, "widget ID strings"):
+            PANEL.build_plan(data)
 
 class WardrobeV2PreviewTests(unittest.TestCase):
     def setUp(self):
