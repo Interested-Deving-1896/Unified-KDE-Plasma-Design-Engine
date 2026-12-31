@@ -9,6 +9,11 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_TARGETS = {"kde-neon", "kairoos"}
+EXPECTED_PROFILE_KINDS = {
+    "kde-neon": "development-environment",
+    "kairoos": "unclassified-project",
+}
+ALLOWED_PROFILE_KINDS = {"development-environment", "distribution-image", "unclassified-project"}
 ALLOWED_STATUSES = {"planning", "pinned", "validated", "blocked"}
 
 
@@ -37,6 +42,11 @@ def validate(path: Path | None = None) -> list[str]:
         seen.add(profile_id)
         if profile.get("target_id") != profile_id or profile_id not in EXPECTED_TARGETS:
             errors.append(f"{prefix}: unexpected or mismatched target_id")
+        profile_kind = profile.get("profile_kind")
+        if profile_kind not in ALLOWED_PROFILE_KINDS:
+            errors.append(f"{prefix}: invalid profile_kind")
+        elif profile_kind != EXPECTED_PROFILE_KINDS.get(profile_id):
+            errors.append(f"{prefix}: profile_kind does not match the reviewed target classification")
         status = profile.get("status")
         if status not in ALLOWED_STATUSES:
             errors.append(f"{prefix}: invalid status")
