@@ -53,14 +53,20 @@
       "blockers": [
         "The current Interested-Deving-1896/KairoOS repository is a fork of GaelRomay/KairoOS and describes a web-based OS based on the Plasmium interface and ThoriumOS with Brunch; confirm whether this is the intended target before treating KairoOS as a Linux distribution build.",
         "The fork has no published releases and its inspected main branch is an old source snapshot; establish the intended source-of-truth repositories, supported hardware, build workflow, and release identity.",
+        "The inspected kairo-panel.js removes every existing Plasma panel before creating a replacement; do not execute or auto-import it, and require a non-destructive, user-confirmed migration design.",
+        "The historical KairoOS script identifies Plasmium Aggregator 5.1, Latte Dock, and Plasma 5; establish whether these legacy dependencies are still intended and do not infer Plasma 6 compatibility.",
         "Identify and pin the exact ThoriumOS/ChromeOS and Brunch source inputs and their compatibility relationship, if they remain part of the intended build.",
+        "ThoriumOS and Brunch describe separate source/image workflows with chroot, root, hardware, and recovery-image requirements; assess those gates independently rather than assuming the KDE neon container is a valid build base.",
         "Only after target classification, select and verify an immutable build image reference and digest.",
         "Define source revisions and dependency closure without assuming repository default branches.",
         "Define unprivileged build, network, cache, artifact, and provenance policies."
       ],
       "evidence": [
         "https://github.com/Interested-Deving-1896/KairoOS",
-        "https://github.com/GaelRomay/KairoOS"
+        "https://github.com/GaelRomay/KairoOS",
+        "https://github.com/Interested-Deving-1896/KairoOS/blob/main/kairo-panel.js",
+        "https://thorium.rocks/docs/thoriumos.html",
+        "https://github.com/sebanc/brunch/blob/main/Readme/Building.md"
       ]
     }
   ]
