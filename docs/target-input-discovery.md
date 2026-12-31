@@ -83,3 +83,14 @@ This discovery work is documentation and manifest maintenance only. It does not:
 - publish images, sign artifacts, deploy, or modify any live system.
 
 Both build profiles remain `planning`; `execution_enabled` remains `false`. Contract validation confirms the manifest structure only and does not certify a target build.
+
+
+## KairoOS source-level safety finding (2026-12-30)
+
+A read-only inspection of the account fork's `kairo-panel.js` found a critical destructive behavior: it enumerates all current Plasma panels and calls `remove()` on each before creating a replacement bottom panel. The historical `Desktop install.readme` invokes this script through the Plasma shell scripting interface. It must not be executed or auto-imported as a theme asset. Any future panel integration must be a separate declarative, non-destructive, previewable, backup-capable, reversible, user-confirmed migration. See [KairoOS source and panel-safety audit](kairoos-source-audit.md).
+
+The script identifies Plasmium Aggregator 5.1, Latte Dock, and Plasma 5. This is a legacy dependency clue, not evidence of current support or Plasma 6 compatibility. The account fork's inspected root paths did not include `package.json`, `index.html`, or a web-app manifest; this limited inspection does not prove those files are absent from every subdirectory, but no current web build pipeline was established.
+
+ThoriumOS's documented `repo`/chroot workflow and Brunch's separate recovery-image/kernel/root-required build stages further demonstrate that any ChromeOS-derived target needs its own source lock, hardware/recovery matrix, toolchain and safety contract. Do not assume the KDE neon development container is a valid KairoOS build base. No such build or privileged workflow was run.
+
+References: [ThoriumOS developer guide](https://thorium.rocks/docs/thoriumos.html), [Brunch build guide](https://github.com/sebanc/brunch/blob/main/Readme/Building.md), [Brunch project README](https://github.com/sebanc/brunch/blob/main/README.md).
