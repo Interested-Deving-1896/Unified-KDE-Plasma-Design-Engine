@@ -20,6 +20,28 @@
       "role": "third-party-plasma-design-resource",
       "status": "metadata-review-required",
       "notes": "KDE Store page could not be retrieved in this review; item title, author, package type, Plasma compatibility, and license remain unverified. Do not import or install until verified."
+    },
+    {
+      "id": "plasma-studio",
+      "url": "https://invent.kde.org/niccolove/plasma-studio",
+      "role": "optional-creative-application-and-qml-library-reference",
+      "status": "early-alpha-security-review-required",
+      "owner": "niccolove namespace (project ownership metadata not independently verified)",
+      "notes": "Public project announcement describes a node-based multimedia authoring application spanning video, RAW photo, vector graphics, animation, audio, recording/streaming, and simple 3D, built around QML libstudio elements. Treat as a separate optional creator application and possible QML authoring/library reference, not as a Plasma shell dependency or design-system authority. The announcement explicitly describes the initial release as early alpha and warns that QML project files can execute arbitrary code. Do not open untrusted project files, embed project QML in Plasma, vendor code, or enable plugins until source, API, dependencies, licensing, and sandbox/security properties are audited.",
+      "evidence": [
+        "https://thelibre.news/announcing-plasma-studio/",
+        "https://invent.kde.org/niccolove/plasma-studio"
+      ],
+      "license_status": "Repository license and dependency license inventory not independently verified; review KDE Invent LICENSES/REUSE metadata and third-party dependency terms before reuse or redistribution."
+    },
+    {
+      "id": "exposition",
+      "url": "https://invent.kde.org/niccolove/exposition",
+      "role": "unclassified-upstream-project",
+      "status": "source-review-required",
+      "owner": "niccolove namespace (project ownership metadata not independently verified)",
+      "notes": "Tracked exactly as requested. Direct repository metadata, README, source tree, purpose, maturity, dependencies, license, and relationship to Plasma Studio could not be retrieved in this review. Do not infer its function from the project name; do not vendor, build, execute, package, or integrate it until the canonical source and contents have been inspected.",
+      "license_status": "Unknown; verify repository license and third-party provenance before reuse or redistribution."
     }
   ]
 }
