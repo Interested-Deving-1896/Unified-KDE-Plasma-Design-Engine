@@ -37,6 +37,20 @@ class PlasmaPanelJsonParsingTests(unittest.TestCase):
                 '"height":64,"widgets":["org.kde.plasma.kickoff"]}]}'
             )
 
+    def test_rejects_nan_and_infinity_constants(self):
+        for constant in ("NaN", "Infinity", "-Infinity"):
+            with self.subTest(constant=constant):
+                with self.assertRaisesRegex(ValueError, "non-standard JSON numeric constant"):
+                    invalid_json = (
+                        '{"schema_version":1,"profile_id":"sample","panels":[],'
+                        '"extra":' + constant + '}'
+                    )
+                    PANEL.parse_layout(invalid_json)
+
+    def test_rejects_oversized_layout_text(self):
+        with self.assertRaisesRegex(ValueError, "size limit"):
+            PANEL.parse_layout(" " * (PANEL.MAX_LAYOUT_BYTES + 1))
+
 
 if __name__ == "__main__":
     unittest.main()
