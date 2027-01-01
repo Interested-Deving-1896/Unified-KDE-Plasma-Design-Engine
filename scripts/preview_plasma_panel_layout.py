@@ -17,6 +17,7 @@ ALLOWED_WIDGETS = {
 ALLOWED_LOCATIONS = {"top", "bottom", "left", "right"}
 ROOT_KEYS = {"schema_version", "profile_id", "panels"}
 PANEL_KEYS = {"id", "location", "height", "widgets"}
+MAX_LAYOUT_BYTES = 256 * 1024
 
 
 def reject_duplicate_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
@@ -29,9 +30,20 @@ def reject_duplicate_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
     return result
 
 
+def reject_nonstandard_constant(value: str) -> None:
+    """Reject NaN and infinities, which are not valid JSON numbers."""
+    raise ValueError(f"non-standard JSON numeric constant: {value}")
+
+
 def parse_layout(text: str) -> object:
-    """Parse JSON strictly, rejecting duplicate keys instead of silently overwriting."""
-    return json.loads(text, object_pairs_hook=reject_duplicate_keys)
+    """Parse bounded, strict JSON without duplicate keys or non-standard numbers."""
+    if len(text.encode("utf-8")) > MAX_LAYOUT_BYTES:
+        raise ValueError(f"layout exceeds the {MAX_LAYOUT_BYTES}-byte size limit")
+    return json.loads(
+        text,
+        object_pairs_hook=reject_duplicate_keys,
+        parse_constant=reject_nonstandard_constant,
+    )
 
 
 def build_plan(data: object) -> list[str]:
@@ -96,6 +108,8 @@ def main() -> int:
     parser.add_argument("layout", type=Path, help="path to a declarative JSON panel layout")
     args = parser.parse_args()
     try:
+        if args.layout.stat().st_size > MAX_LAYOUT_BYTES:
+            raise ValueError(f"layout exceeds the {MAX_LAYOUT_BYTES}-byte size limit")
         data = parse_layout(args.layout.read_text(encoding="utf-8"))
         for line in build_plan(data):
             print(line)
