@@ -41,10 +41,11 @@ class PlasmaPanelJsonParsingTests(unittest.TestCase):
         for constant in ("NaN", "Infinity", "-Infinity"):
             with self.subTest(constant=constant):
                 with self.assertRaisesRegex(ValueError, "non-standard JSON numeric constant"):
-                    PANEL.parse_layout(
+                    invalid_json = (
                         '{"schema_version":1,"profile_id":"sample","panels":[],'
-                        f'"extra":{constant}}'
+                        '"extra":' + constant + '}'
                     )
+                    PANEL.parse_layout(invalid_json)
 
     def test_rejects_oversized_layout_text(self):
         with self.assertRaisesRegex(ValueError, "size limit"):
