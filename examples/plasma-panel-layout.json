@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "profile_id": "sample-bottom-panel",
+  "panels": [
+    {
+      "id": "main-bottom",
+      "location": "bottom",
+      "height": 48,
+      "widgets": [
+        "org.kde.plasma.kickoff",
+        "org.kde.plasma.taskmanager",
+        "org.kde.plasma.systemtray",
+        "org.kde.plasma.digitalclock"
+      ]
+    }
+  ]
+}
