@@ -19,6 +19,21 @@ ROOT_KEYS = {"schema_version", "profile_id", "panels"}
 PANEL_KEYS = {"id", "location", "height", "widgets"}
 
 
+def reject_duplicate_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    """Build a JSON object while rejecting repeated keys at every nesting level."""
+    result: dict[str, object] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def parse_layout(text: str) -> object:
+    """Parse JSON strictly, rejecting duplicate keys instead of silently overwriting."""
+    return json.loads(text, object_pairs_hook=reject_duplicate_keys)
+
+
 def build_plan(data: object) -> list[str]:
     """Return a deterministic preview; never executes or applies configuration."""
     if not isinstance(data, dict):
@@ -81,7 +96,7 @@ def main() -> int:
     parser.add_argument("layout", type=Path, help="path to a declarative JSON panel layout")
     args = parser.parse_args()
     try:
-        data = json.loads(args.layout.read_text(encoding="utf-8"))
+        data = parse_layout(args.layout.read_text(encoding="utf-8"))
         for line in build_plan(data):
             print(line)
     except (OSError, json.JSONDecodeError, ValueError) as exc:
